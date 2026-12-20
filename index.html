@@ -40,4 +40,37 @@ footer{padding:28px 0;background:#122d27;color:#dce6df;font-size:.9rem}.footer-r
 </main>
 <footer><div class="wrap footer-row"><strong>Mktourntravels</strong><span>Kashmir, India · Your journey, thoughtfully planned.</span><span>© <span id="year">2026</span> Mktourntravels</span></div></footer>
 <a class="whatsapp" href="https://wa.me/917780879879?text=Hello%20Mktourntravels" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp ↗</a>
+  <!-- CUSTOMER REVIEWS SECTION -->
+<section id="reviews" style="padding:60px 20px; background:#f7f5ef; text-align:center;">
+  <h2 style="color:#173d32;">Customer Reviews</h2>
+  <p>Share your experience with Mktourntravels!</p>
+
+  <form id="reviewForm" style="max-width:500px;margin:30px auto;">
+    <input id="reviewName" type="text" placeholder="Your name" required
+      style="width:100%;padding:14px;margin:10px 0;">
+
+    <select id="reviewRating" required
+      style="width:100%;padding:14px;margin:10px 0;">
+      <option value="">Select your rating</option>
+      <option value="5">★★★★★ - Excellent</option>
+      <option value="4">★★★★ - Very Good</option>
+      <option value="3">★★★ - Good</option>
+      <option value="2">★★ - Fair</option>
+      <option value="1">★ - Poor</option>
+    </select>
+
+    <textarea id="reviewMessage" placeholder="Write your review..."
+      required rows="4"
+      style="width:100%;padding:14px;margin:10px 0;"></textarea>
+
+    <button type="submit"
+      style="background:#173d32;color:white;padding:14px 30px;border:0;border-radius:5px;cursor:pointer;">
+      Submit Review
+    </button>
+  </form>
+
+  <div id="reviewsList"></div>
+  <p id="reviewStatus"></p>
+</section>
 </body></html>
+
