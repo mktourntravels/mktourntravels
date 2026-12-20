@@ -182,18 +182,20 @@ form.addEventListener("submit", async function(event) {
       }
     );
 
-    if (!response.ok) {
-      throw new Error("Review submission failed");
-    }
+  if (!response.ok) {
+  const errorDetails = await response.text();
+  console.error("Supabase error:", response.status, errorDetails);
+  throw new Error(errorDetails);
+}
 
     form.reset();
     status.textContent = "Thank you! Your review has been submitted.";
     await loadReviews();
 
   } catch (error) {
-    status.textContent =
-      "Sorry, your review could not be submitted. Please try again.";
-  }
+  console.error("Review error:", error);
+  status.textContent = "Error: " + error.message;
+}
 });
 
 loadReviews();
