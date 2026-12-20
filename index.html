@@ -69,7 +69,14 @@ footer{padding:28px 0;background:#122d27;color:#dce6df;font-size:.9rem}.footer-r
     </button>
   </form>
 
-  <div id="reviewsList"></div>
+  <div id="ratingSummary" style="max-width:500px;margin:25px auto;padding:25px;background:#173d32;color:white;border-radius:12px;">
+  <h3 style="margin:0;">Our Customer Rating</h3>
+  <div id="averageRating" style="font-size:38px;font-weight:bold;color:#e2b64b;margin:10px;">0.0 / 5</div>
+  <div id="averageStars" style="font-size:25px;color:#e2b64b;">☆☆☆☆☆</div>
+  <p id="totalReviews" style="margin-bottom:0;">Based on 0 reviews</p>
+</div>
+
+<div id="reviewsList"></div>
   <p id="reviewStatus"></p>
 </section>
 <script>
