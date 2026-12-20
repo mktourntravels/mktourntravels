@@ -93,8 +93,8 @@ const headers = {
 const form = document.getElementById("reviewForm");
 const list = document.getElementById("reviewsList");
 const status = document.getElementById("reviewStatus");
-
-async function loadReviews() {
+  
+  async function loadReviews() {
   try {
     const response = await fetch(
       `${SUPABASE_URL}/rest/v1/reviews?select=*&approved=eq.true&order=created_at.desc`,
@@ -106,18 +106,37 @@ async function loadReviews() {
     const reviews = await response.json();
     list.replaceChildren();
 
+    const total = reviews.length;
+
+    const average = total
+      ? reviews.reduce((sum, review) => sum + Number(review.rating), 0) / total
+      : 0;
+
+    document.getElementById("averageRating").textContent =
+      `${average.toFixed(1)} / 5`;
+
+    document.getElementById("averageStars").textContent =
+      "★".repeat(Math.round(average)) +
+      "☆".repeat(5 - Math.round(average));
+
+    document.getElementById("totalReviews").textContent =
+      `Based on ${total} approved ${total === 1 ? "review" : "reviews"}`;
+
     reviews.forEach(review => {
       const card = document.createElement("div");
+
       card.style.cssText =
-        "background:white;padding:20px;margin:15px auto;max-width:500px;border-radius:10px;text-align:left;";
+        "background:white;padding:22px;margin:15px auto;max-width:500px;border-radius:12px;text-align:left;box-shadow:0 5px 20px rgba(0,0,0,.06);";
 
       const name = document.createElement("h3");
       name.textContent = review.customer_name;
+      name.style.color = "#17352f";
 
       const stars = document.createElement("p");
-      stars.textContent = "★".repeat(review.rating) +
-        "☆".repeat(5 - review.rating);
-      stars.style.color = "#d6a52b";
+      stars.textContent =
+        "★".repeat(Number(review.rating)) +
+        "☆".repeat(5 - Number(review.rating));
+      stars.style.cssText = "color:#d9ad65;font-size:22px;margin:5px 0;";
 
       const message = document.createElement("p");
       message.textContent = review.review_message;
@@ -125,11 +144,12 @@ async function loadReviews() {
       card.append(name, stars, message);
       list.appendChild(card);
     });
+
   } catch (error) {
     status.textContent = "Unable to load reviews. Please try again later.";
   }
 }
-
+  
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
