@@ -172,7 +172,7 @@ form.addEventListener("submit", async function(event) {
         method: "POST",
         headers: {
           ...headers,
-          "Prefer": "return=representation"
+          "Prefer": "return=minimal"
         },
         body: JSON.stringify({
           customer_name,
