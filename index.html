@@ -585,6 +585,109 @@ loadReviews();
 .trip-form .back-button {
   background: #666;
 }
+  
+/* ===== GULMARG CINEMATIC HERO ===== */
+
+.gulmarg-hero {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, rgba(3, 15, 25, 0.85), rgba(3, 15, 25, 0.25)),
+    url("https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=2000&q=90")
+    center/cover no-repeat;
+}
+
+.gulmarg-hero .hero-content {
+  position: relative;
+  z-index: 3;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.gulmarg-hero h1 {
+  color: white;
+  font-size: clamp(55px, 10vw, 115px);
+  line-height: 0.95;
+  letter-spacing: 5px;
+  text-shadow: 0 5px 30px rgba(0,0,0,0.5);
+}
+
+.gulmarg-hero h1 span {
+  display: block;
+  margin-top: 22px;
+  font-size: clamp(20px, 3vw, 34px);
+  letter-spacing: 1px;
+  color: #d7eaff;
+}
+
+.gulmarg-hero p {
+  max-width: 550px;
+  color: white;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.gulmarg-hero .eyebrow {
+  color: #9eeaff;
+  letter-spacing: 4px;
+}
+
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 40px 60px, white 98%, transparent),
+    radial-gradient(2px 2px at 120px 150px, white 98%, transparent),
+    radial-gradient(4px 4px at 220px 80px, white 98%, transparent),
+    radial-gradient(2px 2px at 300px 200px, white 98%, transparent);
+  background-size: 350px 300px;
+  animation: snowfall 7s linear infinite;
+  opacity: 0.75;
+}
+
+@keyframes snowfall {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100px 300px;
+  }
+}
+
+.hero-location {
+  position: absolute;
+  bottom: 30px;
+  left: 5%;
+  right: 5%;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  .gulmarg-hero {
+    min-height: 650px;
+  }
+
+  .gulmarg-hero h1 {
+    font-size: 54px;
+  }
+
+  .hero-location {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
 </style>
 
 <!-- MKTourntravels welcome popup -->
