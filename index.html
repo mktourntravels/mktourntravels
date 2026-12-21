@@ -21,6 +21,277 @@ footer{padding:28px 0;background:#122d27;color:#dce6df;font-size:.9rem}.footer-r
 .whatsapp{position:fixed;right:20px;bottom:20px;background:#1fae62;color:white;padding:13px 18px;border-radius:30px;font-weight:700;box-shadow:0 5px 18px #0003;z-index:5}
 @media(max-width:800px){.links{gap:12px;font-size:.8rem}.cards{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr}.about img{height:280px}.hero{min-height:620px}.steps{grid-template-columns:1fr}}
 @media(max-width:520px){.nav{height:72px}.links{display:none}.cards{grid-template-columns:1fr}.card img{height:230px}.hero{min-height:590px}.hero h1{font-size:3.1rem}section{padding:58px 0}}
+  
+/* ===== FUTURISTIC MKT TRAVELS DESIGN ===== */
+
+:root {
+  --ink: #eaf5f5;
+  --green: #071b25;
+  --gold: #d7b56d;
+  --cream: #0c202b;
+  --muted: #a9bec5;
+  --cyan: #55e6e0;
+}
+
+body {
+  background: #071720;
+  color: #eaf5f5;
+  overflow-x: hidden;
+}
+
+/* Glass navigation */
+header {
+  position: absolute;
+  top: 0;
+  padding-top: 15px;
+}
+
+.nav {
+  height: 72px;
+  padding: 0 25px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 16px;
+  background: rgba(7,25,35,.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 35px rgba(0,0,0,.15);
+}
+
+.brand {
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+.brand span {
+  color: var(--cyan);
+}
+
+.links a {
+  transition: color .3s ease;
+}
+
+.links a:hover {
+  color: var(--cyan);
+}
+
+/* Hero section */
+.hero {
+  min-height: 760px;
+  position: relative;
+  background:
+    linear-gradient(90deg,
+      rgba(3,17,27,.88),
+      rgba(3,17,27,.42)),
+    linear-gradient(0deg,
+      rgba(3,17,27,.45),
+      transparent),
+    url('https://images.unsplash.com/photo-1566837497312-7be4a4e4e7b4?auto=format&fit=crop&w=2000&q=85')
+    center/cover;
+}
+
+.hero-content {
+  padding-top: 100px;
+  animation: heroReveal 1.2s ease both;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6.2rem);
+  letter-spacing: -2px;
+  text-shadow: 0 5px 30px rgba(0,0,0,.3);
+}
+
+.hero p {
+  color: #d3e3e7;
+  line-height: 1.9;
+}
+
+/* Futuristic buttons */
+.btn {
+  background: linear-gradient(135deg,#55e6e0,#9af5e9);
+  color: #061b24;
+  border-radius: 9px;
+  padding: 15px 25px;
+  box-shadow: 0 0 22px rgba(85,230,224,.17);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 28px rgba(85,230,224,.4);
+}
+
+.btn.outline {
+  border: 1px solid var(--cyan);
+  color: white;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(10px);
+}
+
+/* Sections */
+section {
+  position: relative;
+}
+
+.section-head h2 {
+  color: #f1f8f8;
+}
+
+.section-head p,
+.about p {
+  color: var(--muted);
+}
+
+/* Destination cards */
+.cards {
+  gap: 22px;
+}
+
+.card {
+  background: #102b38;
+  border: 1px solid rgba(85,230,224,.12);
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+  transition: transform .35s, border-color .35s;
+}
+
+.card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(85,230,224,.65);
+}
+
+.card img {
+  transition: transform .5s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card div {
+  background: #102b38;
+}
+
+.card h3 {
+  color: var(--cyan);
+}
+
+.card p {
+  color: #b5c9ce;
+}
+
+/* About section */
+.about {
+  background: linear-gradient(135deg,#0b2531,#102f3a);
+}
+
+.about img {
+  border: 1px solid rgba(85,230,224,.3);
+  box-shadow: 0 15px 45px rgba(0,0,0,.3);
+}
+
+.about h2 {
+  color: #f1f8f8;
+}
+
+/* Planning steps */
+.step {
+  background: rgba(18,48,59,.7);
+  border: 1px solid rgba(85,230,224,.16);
+  transition: transform .3s, border-color .3s;
+}
+
+.step:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+}
+
+.step h3 {
+  color: #f1f8f8;
+}
+
+.step p {
+  color: var(--muted);
+}
+
+.num {
+  color: var(--cyan);
+}
+
+/* Contact section */
+.cta {
+  background: linear-gradient(135deg,#092d39,#07504d);
+}
+
+.cta h2 {
+  color: white;
+}
+
+/* Footer */
+footer {
+  background: #04121a;
+  border-top: 1px solid rgba(85,230,224,.15);
+}
+
+/* Floating WhatsApp */
+.whatsapp {
+  box-shadow: 0 0 25px rgba(31,174,98,.35);
+  transition: transform .3s;
+}
+
+.whatsapp:hover {
+  transform: translateY(-5px);
+}
+
+/* Entrance animation */
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile optimisation */
+@media(max-width:800px) {
+  .nav {
+    padding: 0 14px;
+  }
+
+  .hero {
+    min-height: 680px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+}
+
+@media(max-width:520px) {
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-content {
+    padding-top: 90px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .nav {
+    height: 65px;
+  }
+}
+
 </style>
 </head>
 <body>
