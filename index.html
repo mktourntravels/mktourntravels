@@ -688,6 +688,40 @@ loadReviews();
   }
 }
 
+/* ===== CINEMATIC 3D DESTINATION CARDS ===== */
+
+.cards {
+  perspective: 1000px;
+}
+
+.card {
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  border: 1px solid rgba(85, 230, 224, 0.2);
+}
+
+.card img {
+  transition: transform 0.7s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 45px rgba(85, 230, 224, 0.16);
+  border-color: #55e6e0;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card img {
+    transition: none;
+  }
+}
+
 </style>
 
 <!-- MKTourntravels welcome popup -->
