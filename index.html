@@ -200,5 +200,262 @@ form.addEventListener("submit", async function(event) {
 
 loadReviews();
 </script>
+  
+<style>
+.welcome-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 18px;
+  position: relative;
+  color: #222;
+  text-align: center;
+}
+
+.welcome-image {
+  height: 180px;
+  background: url("https://images.unsplash.com/photo-1595815771614-ade9d8c5e5d3?w=900") center/cover;
+}
+
+.welcome-content {
+  padding: 25px;
+}
+
+.welcome-content button,
+.trip-form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #18864b;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-popup {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  z-index: 2;
+  font-size: 24px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.trip-form {
+  display: none;
+  padding: 22px;
+  text-align: left;
+}
+
+.trip-form label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+.trip-form input,
+.trip-form select,
+.trip-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.trip-form .back-button {
+  background: #666;
+}
+</style>
+
+<!-- MKTourntravels welcome popup -->
+<div class="welcome-overlay" id="welcomePopup">
+
+  <div class="welcome-card">
+
+    <button class="close-popup" id="closeWelcome"
+      type="button">&times;</button>
+
+    <div class="welcome-image"></div>
+
+    <div class="welcome-content" id="welcomeContent">
+
+      <h2>Planning a Trip to Kashmir? 🏔️</h2>
+
+      <p>
+        Discover Srinagar, Gulmarg, Pahalgam and Sonamarg
+        with Mktourntravels.
+      </p>
+
+      <button type="button" id="openTripForm">
+        Plan My Trip
+      </button>
+
+      <p>
+        <a href="#" id="laterLink">Maybe Later</a>
+      </p>
+
+    </div>
+
+    <!-- Trip enquiry form -->
+    <form class="trip-form" id="tripForm">
+
+      <h2>Plan Your Kashmir Trip</h2>
+
+      <label>Your Name</label>
+      <input id="tripName" type="text" required
+        placeholder="Enter your name">
+
+      <label>Your WhatsApp Number</label>
+      <input id="tripPhone" type="tel" required
+        placeholder="Enter your number">
+
+      <label>Travel Date</label>
+      <input id="tripDate" type="date" required>
+
+      <label>Number of Travellers</label>
+      <input id="tripPeople" type="number"
+        min="1" required placeholder="Number of people">
+
+      <label>Trip Duration</label>
+      <select id="tripDuration" required>
+        <option value="">Select duration</option>
+        <option>3–4 Days</option>
+        <option>5–6 Days</option>
+        <option>7–8 Days</option>
+        <option>9–10 Days</option>
+        <option>More than 10 Days</option>
+      </select>
+
+      <label>Who are you travelling with?</label>
+      <select id="tripType" required>
+        <option value="">Select trip type</option>
+        <option>Honeymoon Couple</option>
+        <option>Family</option>
+        <option>Friends / Group</option>
+        <option>Office / Corporate</option>
+        <option>Solo Traveller</option>
+      </select>
+
+      <label>Places you want to visit</label>
+      <select id="tripPlaces">
+        <option>Not decided yet</option>
+        <option>Srinagar</option>
+        <option>Gulmarg</option>
+        <option>Pahalgam</option>
+        <option>Sonamarg</option>
+        <option>Multiple destinations</option>
+      </select>
+
+      <label>Approximate Budget per person</label>
+      <select id="tripBudget">
+        <option>Not decided</option>
+        <option>Below ₹10,000</option>
+        <option>₹10,000–₹20,000</option>
+        <option>₹20,000–₹30,000</option>
+        <option>₹30,000–₹50,000</option>
+        <option>Above ₹50,000</option>
+      </select>
+
+      <label>Additional Requirements</label>
+      <textarea id="tripExtra" rows="3"
+        placeholder="Tell us anything else..."></textarea>
+
+      <button type="submit">
+        Send Enquiry on WhatsApp
+      </button>
+
+      <button type="button" class="back-button"
+        id="backWelcome">
+        Back
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+(function () {
+
+  const popup = document.getElementById("welcomePopup");
+  const welcome = document.getElementById("welcomeContent");
+  const form = document.getElementById("tripForm");
+
+  // Show welcome popup once per browser session
+  if (!sessionStorage.getItem("mktWelcomeShown")) {
+    popup.style.display = "flex";
+    sessionStorage.setItem("mktWelcomeShown", "yes");
+  }
+
+  // Close popup
+  document.getElementById("closeWelcome").onclick = function () {
+    popup.style.display = "none";
+  };
+
+  // Maybe later
+  document.getElementById("laterLink").onclick = function (e) {
+    e.preventDefault();
+    popup.style.display = "none";
+  };
+
+  // Open trip form
+  document.getElementById("openTripForm").onclick = function () {
+    welcome.style.display = "none";
+    form.style.display = "block";
+  };
+
+  // Back to welcome screen
+  document.getElementById("backWelcome").onclick = function () {
+    form.style.display = "none";
+    welcome.style.display = "block";
+  };
+
+  // Send enquiry to WhatsApp
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const message = `Hello Mktourntravels! I want to plan a Kashmir trip.
+
+Name: ${document.getElementById("tripName").value}
+Customer WhatsApp: ${document.getElementById("tripPhone").value}
+Travel Date: ${document.getElementById("tripDate").value}
+Travellers: ${document.getElementById("tripPeople").value}
+Duration: ${document.getElementById("tripDuration").value}
+Trip Type: ${document.getElementById("tripType").value}
+Places: ${document.getElementById("tripPlaces").value}
+Budget: ${document.getElementById("tripBudget").value}
+Additional Requirements: ${document.getElementById("tripExtra").value}`;
+
+    const whatsappLink =
+      "https://wa.me/917780879879?text=" +
+      encodeURIComponent(message);
+
+    window.open(whatsappLink, "_blank");
+  });
+
+})();
+</script>
 </body></html>
 
