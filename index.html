@@ -1021,5 +1021,20 @@ Additional Requirements: ${document.getElementById("tripExtra").value}`;
 
 })();
 </script>
+  <script>
+const slides = document.querySelectorAll(
+  '.kashmir-slideshow .hero'
+);
+
+let currentSlide = 0;
+
+setInterval(function () {
+  slides[currentSlide].classList.remove('active-slide');
+
+  currentSlide = (currentSlide + 1) % slides.length;
+
+  slides[currentSlide].classList.add('active-slide');
+}, 5000);
+</script>
 </body></html>
 
